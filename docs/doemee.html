@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doemee — 達成できない自分も、それでいい。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kurenaido&family=Caveat:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF6EE;
+    --bg-2: #F4ECDD;
+    --paper: #FFFCF6;
+    --ink: #3B342B;
+    --ink-soft: #6B6253;
+    --accent-pink: #F4B6B6;
+    --accent-yellow: #F2D58C;
+    --accent-blue: #B6CFE0;
+    --accent-green: #C6D7B0;
+    --accent-coral: #E89A8A;
+    --tape: rgba(242, 213, 140, 0.65);
+    --shadow-soft: 0 4px 20px rgba(59, 52, 43, 0.08);
+    --shadow-card: 0 8px 30px rgba(59, 52, 43, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Klee One', 'Hiragino Maru Gothic ProN', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* 紙のテクスチャ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(244, 182, 182, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(182, 207, 224, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  .container { position: relative; z-index: 2; }
+
+  /* ナビ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 40px;
+    background: rgba(251, 246, 238, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(59, 52, 43, 0.15);
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--accent-coral);
+    border-radius: 50%;
+    margin-bottom: 4px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    transform: rotate(-1deg);
+    transition: transform 0.2s;
+  }
+
+  .nav-cta:hover {
+    transform: rotate(0deg) scale(1.05);
+    color: var(--paper) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 40px 80px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--accent-coral);
+    margin-bottom: 18px;
+    transform: rotate(-2deg);
+  }
+
+  .hero-tag::before { content: '✶ '; }
+  .hero-tag::after { content: ' ✶'; }
+
+  .hero h1 {
+    font-family: 'Klee One', serif;
+    font-weight: 600;
+    font-size: clamp(40px, 5.5vw, 72px);
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .hero h1 .highlight {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    left: -4px; right: -4px;
+    bottom: 4px;
+    height: 14px;
+    background: var(--accent-yellow);
+    z-index: -1;
+    transform: rotate(-1deg);
+    opacity: 0.7;
+  }
+
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: 0 12px 36px rgba(59, 52, 43, 0.18);
+  }
+
+  .btn-secondary {
+    color: var(--ink);
+    padding: 16px 24px;
+    text-decoration: none;
+    font-size: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* スマホモック */
+  .phone-mock {
+    position: relative;
+    width: 320px;
+    height: 640px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: 42px;
+    border: 8px solid var(--ink);
+    box-shadow: var(--shadow-card), 0 20px 60px rgba(59, 52, 43, 0.2);
+    overflow: hidden;
+    transform: rotate(2deg);
+    transition: transform 0.4s ease;
+  }
+
+  .phone-mock:hover { transform: rotate(0deg) scale(1.02); }
+
+  .phone-notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100px; height: 22px;
+    background: var(--ink);
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+  }
+
+  .phone-screen {
+    width: 100%; height: 100%;
+    padding: 36px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FFFCF6 0%, #F4ECDD 100%);
+  }
+
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    padding: 0 6px;
+  }
+
+  .phone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px 12px;
+    border-bottom: 1px dashed rgba(59, 52, 43, 0.2);
+    margin-bottom: 14px;
+  }
+
+  .group-name {
+    font-family: 'Klee One', serif;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .group-meta {
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  .feed-item {
+    background: var(--paper);
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(59, 52, 43, 0.06);
+    position: relative;
+  }
+
+  .feed-item.no { background: #FDF1F1; }
+  .feed-item.yes { background: #F1F6E8; }
+
+  .feed-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .feed-user {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .feed-time {
+    font-size: 10px;
+    color: var(--ink-soft);
+  }
+
+  .feed-text {
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .feed-status {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 6px;
+  }
+
+  .feed-status.no {
+    background: var(--accent-coral);
+    color: var(--paper);
+  }
+
+  .feed-status.yes {
+    background: var(--accent-green);
+    color: var(--ink);
+  }
+
+  /* 装飾的な手描き要素 */
+  .doodle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .doodle-arrow {
+    top: 35%;
+    left: 48%;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--accent-coral);
+    transform: rotate(8deg);
+  }
+
+  .tape {
+    position: absolute;
+    width: 80px; height: 22px;
+    background: var(--tape);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* セクション共通 */
+  section {
+    padding: 100px 40px;
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    color: var(--accent-coral);
+    margin-bottom: 8px;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Klee One', serif;
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .section-lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  /* 共感セクション */
+  .empathy {
+    background: var(--bg-2);
+    margin: 0;
+    max-width: none;
+    padding: 100px 40px;
+  }
+
+  .empathy-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .pain-card {
+    background: var(--paper);
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .pain-card:nth-child(1) { transform: rotate(-1deg); }
+  .pain-card:nth-child(2) { transform: rotate(0.5deg); }
+  .pain-card:nth-child(3) { transform: rotate(-0.5deg); }
+  .pain-card:nth-child(4) { transform: rotate(1deg); }
+
+  .pain-card:hover { transform: rotate(0deg) translateY(-4px); }
+
+  .pain-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .pain-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* コンセプト */
+  .concept {
+    text-align: center;
+    padding: 120px 40px;
+  }
+
+  .concept-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 900px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .concept-quote::before,
+  .concept-quote::after {
+    font-family: 'DM Serif Display', serif;
+    color: var(--accent-coral);
+    opacity: 0.5;
+    font-size: 80px;
+    position: absolute;
+  }
+
+  .concept-quote::before { content: '"'; top: -30px; left: -20px; }
+  .concept-quote::after { content: '"'; bottom: -60px; right: -20px; }
+
+  .concept-sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 40px auto 0;
+  }
+
+  /* ステップ */
+  .steps {
+    background: var(--bg-2);
+    margin: 0;
+    max-width: none;
+    padding: 100px 40px;
+  }
+
+  .steps-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .step-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .step {
+    background: var(--paper);
+    padding: 32px 28px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .step:nth-child(1) { transform: rotate(-1deg); }
+  .step:nth-child(2) { transform: rotate(0.5deg); margin-top: 30px; }
+  .step:nth-child(3) { transform: rotate(-0.8deg); }
+
+  .step-number {
+    font-family: 'Caveat', cursive;
+    font-size: 56px;
+    color: var(--accent-coral);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .step h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .step p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .step .tape {
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  /* 機能 */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+
+  .feature {
+    background: var(--paper);
+    padding: 36px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: transform 0.3s;
+  }
+
+  .feature:hover { transform: translateY(-4px); }
+
+  .feature-icon {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .feature:nth-child(1) .feature-icon { background: var(--accent-pink); }
+  .feature:nth-child(2) .feature-icon { background: var(--accent-yellow); }
+  .feature:nth-child(3) .feature-icon { background: var(--accent-blue); }
+  .feature:nth-child(4) .feature-icon { background: var(--accent-green); }
+
+  .feature h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .feature p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* ダメ仲間の声 */
+  .voices {
+    background: var(--bg-2);
+    margin: 0;
+    max-width: none;
+    padding: 100px 40px;
+  }
+
+  .voices-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .voices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 50px;
+  }
+
+  .voice {
+    background: var(--paper);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+  }
+
+  .voice:nth-child(1) { transform: rotate(-1.5deg); background: #FFF8E8; }
+  .voice:nth-child(2) { transform: rotate(0.8deg); background: #FDF1F1; }
+  .voice:nth-child(3) { transform: rotate(-0.5deg); background: #F1F6E8; }
+
+  .voice-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 18px;
+    font-family: 'Zen Kurenaido', sans-serif;
+  }
+
+  .voice-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .voice-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent-coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .voice-info {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .voice-info strong {
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  /* 料金 */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .plan {
+    background: var(--paper);
+    padding: 40px 32px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+  }
+
+  .plan.pro {
+    background: var(--ink);
+    color: var(--paper);
+    transform: rotate(1deg);
+  }
+
+  .plan.pro .plan-price,
+  .plan.pro .plan-name { color: var(--paper); }
+
+  .plan-name {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .plan-title {
+    font-size: 28px;
+    margin-bottom: 4px;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .plan.pro .plan-title { color: var(--accent-yellow); }
+
+  .plan-price {
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    font-family: 'Klee One', serif;
+  }
+
+  .plan-price small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .plan.pro .plan-price small { color: rgba(251, 246, 238, 0.7); }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 0;
+  }
+
+  .plan-features li {
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed rgba(59, 52, 43, 0.15);
+    display: flex;
+    gap: 8px;
+  }
+
+  .plan.pro .plan-features li {
+    border-color: rgba(251, 246, 238, 0.2);
+  }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--accent-coral);
+  }
+
+  .plan.pro .plan-features li::before { color: var(--accent-yellow); }
+
+  /* FAQ */
+  .faq-list {
+    margin-top: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  details {
+    background: var(--paper);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+  }
+
+  summary {
+    padding: 20px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: '+';
+    font-size: 24px;
+    color: var(--accent-coral);
+    transition: transform 0.2s;
+  }
+
+  details[open] summary::after { transform: rotate(45deg); }
+
+  details > p {
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  /* CTA フッター */
+  .final-cta {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 0;
+    max-width: none;
+    padding: 100px 40px;
+    text-align: center;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 30%, rgba(244, 182, 182, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(242, 213, 140, 0.12) 0%, transparent 40%);
+  }
+
+  .final-cta-inner {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .final-cta h2 {
+    font-family: 'Klee One', serif;
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  .final-cta p {
+    font-size: 17px;
+    margin-bottom: 40px;
+    color: rgba(251, 246, 238, 0.8);
+  }
+
+  .btn-final {
+    background: var(--accent-yellow);
+    color: var(--ink);
+    padding: 18px 40px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    display: inline-block;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .btn-final:hover { transform: translateY(-2px) rotate(-1deg); }
+
+  /* フッター */
+  footer {
+    padding: 40px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 13px;
+    background: var(--bg);
+  }
+
+  footer .small-note {
+    margin-top: 12px;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--accent-coral);
+  }
+
+  /* レスポンシブ */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 60px;
+      padding-top: 120px;
+    }
+    .features-grid,
+    .step-list,
+    .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+    .step:nth-child(2) { margin-top: 0; }
+    .nav-links { display: none; }
+    .nav-links .nav-cta { display: inline-block; }
+    nav { padding: 14px 20px; }
+    section { padding: 80px 24px; }
+    .empathy, .steps, .voices, .final-cta { padding: 80px 24px; }
+    .feature { flex-direction: column; }
+  }
+
+  /* アニメーション */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1, .hero p.lead, .hero-cta-group, .hero-tag {
+    animation: fadeUp 0.8s ease backwards;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero p.lead { animation-delay: 0.4s; }
+  .hero-cta-group { animation-delay: 0.6s; }
+
+  .phone-mock {
+    animation: fadeUp 1s ease 0.5s backwards;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <nav>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      Doemee
+    </div>
+    <div class="nav-links">
+      <a href="#concept">コンセプト</a>
+      <a href="#how">使い方</a>
+      <a href="#features">機能</a>
+      <a href="#voices">声</a>
+      <a href="#pricing">料金</a>
+      <a href="#cta" class="nav-cta">事前登録</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">達成しなくても良い、目標管理SNS</span>
+      <h1>
+        <span class="highlight">達成できない自分</span>も、<br>
+        それでいい。
+      </h1>
+      <p class="lead">
+        ちゃんとしなきゃ、に疲れたあなたへ。<br>
+        三日坊主も、サボった夜も、ぜんぶ記録する。<br>
+        同じくらいダメな仲間と、ゆっくり続けるSNS。
+      </p>
+      <div class="hero-cta-group">
+        <a href="#cta" class="btn-primary">事前登録する →</a>
+        <a href="#concept" class="btn-secondary">サービスを見る</a>
+      </div>
+    </div>
+
+    <div class="phone-mock-wrap">
+      <div class="phone-mock">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41</span>
+            <span>● ● ●</span>
+          </div>
+          <div class="phone-header">
+            <div>
+              <div class="group-name">早起きしたい部</div>
+              <div class="group-meta">匿名 · 12人がダメ中</div>
+            </div>
+            <div style="font-size: 20px;">☕</div>
+          </div>
+
+          <div style="overflow-y: auto; flex: 1;">
+            <div class="feed-item no">
+              <div class="feed-meta">
+                <span class="feed-user">名もなきダメ #04</span>
+                <span class="feed-time">2分前</span>
+              </div>
+              <div class="feed-text">「今日こそ6時起き」って昨夜誓ったのに、9時半…</div>
+              <span class="feed-status no">未達</span>
+            </div>
+
+            <div class="feed-item no">
+              <div class="feed-meta">
+                <span class="feed-user">名もなきダメ #11</span>
+                <span class="feed-time">8分前</span>
+              </div>
+              <div class="feed-text">アラーム3回スヌーズして起きた。これは敗北。</div>
+              <span class="feed-status no">未達</span>
+            </div>
+
+            <div class="feed-item yes">
+              <div class="feed-meta">
+                <span class="feed-user">名もなきダメ #07</span>
+                <span class="feed-time">15分前</span>
+              </div>
+              <div class="feed-text">久しぶりに7時に起きれた…!!! 信じられない</div>
+              <span class="feed-status yes">達成</span>
+            </div>
+
+            <div class="feed-item no">
+              <div class="feed-meta">
+                <span class="feed-user">名もなきダメ #02</span>
+                <span class="feed-time">20分前</span>
+              </div>
+              <div class="feed-text">3日連続未達。むしろ清々しい。</div>
+              <span class="feed-status no">未達</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 共感セクション -->
+  <section class="empathy" id="empathy">
+    <div class="empathy-inner">
+      <span class="section-label">こんなあなたへ</span>
+      <h2 class="section-title">目標管理アプリ、<br>もう何個目ですか?</h2>
+      <p class="section-lead">
+        ダウンロードして、3日続けて、開かなくなって、削除する。<br>
+        その繰り返しに、心当たりがあるなら。
+      </p>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-icon">😮‍💨</div>
+          <h3>続かない</h3>
+          <p>ストイックなアプリは、できなかった日に開けなくなる。気づくと記録が途絶えてる。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">😔</div>
+          <h3>自分を責めてしまう</h3>
+          <p>達成できない日が続くと、「またできなかった」って自分に失望する。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🫠</div>
+          <h3>キラキラした人を見て凹む</h3>
+          <p>SNSで皆ちゃんとしてて、自分だけダメな気がしてくる。</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🛌</div>
+          <h3>ひとりだとサボる</h3>
+          <p>誰にも見られてないと、すぐ崩れる。でも見られすぎるのもしんどい。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- コンセプト -->
+  <section class="concept" id="concept">
+    <span class="section-label">わたしたちの考え</span>
+    <p class="concept-quote">
+      できない日も記録する。<br>
+      ダメな自分を、隠さない。
+    </p>
+    <p class="concept-sub">
+      Doemeeは「達成できる前提」をやめました。<br>
+      未達も達成も、ぜんぶ並べて記録するSNSです。<br>
+      同じ目標で同じくらいダメな仲間と、<br>
+      お互いのダメっぷりを見ながら、ゆるく続けていく。<br>
+      それでいいじゃないか、という場所です。
+    </p>
+  </section>
+
+  <!-- ステップ -->
+  <section class="steps" id="how">
+    <div class="steps-inner">
+      <span class="section-label">使い方</span>
+      <h2 class="section-title">3ステップで、<br>ダメ仲間が見つかる。</h2>
+
+      <div class="step-list">
+        <div class="step">
+          <span class="tape"></span>
+          <div class="step-number">01</div>
+          <h3>覗く</h3>
+          <p>登録の前に、いま誰がどんな目標で、どれくらいダメなのかを覗ける。「自分だけじゃない」を、まず見てから始められる。</p>
+        </div>
+        <div class="step">
+          <span class="tape"></span>
+          <div class="step-number">02</div>
+          <h3>入る</h3>
+          <p>気になる目標のグループに匿名で参加。ニックネームも顔写真もいらない。ダメ番号だけが、あなたの名前。</p>
+        </div>
+        <div class="step">
+          <span class="tape"></span>
+          <div class="step-number">03</div>
+          <h3>こぼす</h3>
+          <p>達成しても、できなくても、ひとこと記録するだけ。仲間の未達が流れてくるから、見ているだけでもいい。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 機能 -->
+  <section id="features">
+    <span class="section-label">機能</span>
+    <h2 class="section-title">ダメな日も、<br>続けられる仕掛け。</h2>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">📝</div>
+        <div>
+          <h3>未達ファースト記録</h3>
+          <p>「できなかった」がワンタップで記録できる。理由を書きたければ書く、書きたくなければスキップ。続けるための最小単位。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👥</div>
+        <div>
+          <h3>匿名ダメ仲間グループ</h3>
+          <p>同じ目標を持つ12〜30人の匿名グループ。実名も顔も不要。お互いのダメだけが見える、安全な箱。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌱</div>
+        <div>
+          <h3>無理しないリマインド</h3>
+          <p>「できなくてもいいから、開いてみて」と声をかける優しい通知。プレッシャーをかけません。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div>
+          <h3>ダメっぷり可視化</h3>
+          <p>達成率ではなく「未達率」を表示。グループの平均と比べられる安心設計。あなたは普通にダメです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ダメ仲間の声 -->
+  <section class="voices" id="voices">
+    <div class="voices-inner">
+      <span class="section-label">ダメ仲間の声</span>
+      <h2 class="section-title">最初は半信半疑、<br>でも続いてる。</h2>
+      <p class="section-lead">※ プレローンチ段階のため、これらは想定ユーザーの声です。</p>
+
+      <div class="voices-grid">
+        <div class="voice">
+          <p class="voice-text">「できなかった」を記録するアプリって最初は意味わからなかった。でも、誰かの未達投稿を見ると、なんか息ができるんですよ。</p>
+          <div class="voice-author">
+            <div class="voice-avatar">M</div>
+            <div class="voice-info">
+              <strong>Mさん</strong><br>
+              26歳・会社員・早起き未達中
+            </div>
+          </div>
+        </div>
+        <div class="voice">
+          <p class="voice-text">他のアプリで何度も挫折した。Doemeeは、サボっても気まずくない。むしろサボった話で繋がる感じが、変だけど続く。</p>
+          <div class="voice-author">
+            <div class="voice-avatar">K</div>
+            <div class="voice-info">
+              <strong>Kさん</strong><br>
+              29歳・フリーランス・運動三日坊主
+            </div>
+          </div>
+        </div>
+        <div class="voice">
+          <p class="voice-text">「達成しなくていい」って言葉に半信半疑だったけど、達成しないことを許してくれる場所、本当になかったんだなと気づいた。</p>
+          <div class="voice-author">
+            <div class="voice-avatar">A</div>
+            <div class="voice-info">
+              <strong>Aさん</strong><br>
+              23歳・学生・読書習慣未達
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金 -->
+  <section id="pricing">
+    <span class="section-label">料金</span>
+    <h2 class="section-title">無料で、<br>ダメに続けられます。</h2>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">FREE</div>
+        <div class="plan-title">そのままプラン</div>
+        <div class="plan-price">¥0 <small>/ ずっと</small></div>
+        <ul class="plan-features">
+          <li>目標は2つまで設定</li>
+          <li>1グループまで参加</li>
+          <li>達成/未達の記録</li>
+          <li>仲間のダメフィード閲覧</li>
+          <li>基本のダメ統計</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <div class="plan-name">PRO</div>
+        <div class="plan-title">もっとダメ プラン</div>
+        <div class="plan-price">¥480 <small>/ 月</small></div>
+        <ul class="plan-features">
+          <li>目標を無制限に設定</li>
+          <li>複数グループに参加</li>
+          <li>グループ作成・管理</li>
+          <li>ダメスタンプ使い放題</li>
+          <li>ダメっぷり詳細レポート</li>
+          <li>カスタムテーマカラー</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <span class="section-label">よくある質問</span>
+    <h2 class="section-title">気になること、<br>あれこれ。</h2>
+
+    <div class="faq-list">
+      <details>
+        <summary>「ダメ」って表現、ネガティブすぎませんか?</summary>
+        <p>「ダメ」を否定的に捉えず、「ありのまま」として受容するのがDoemeeの世界観です。むしろ「ちゃんとしなきゃ」のプレッシャーから自由になるための言葉として使っています。</p>
+      </details>
+      <details>
+        <summary>本当にサボっていいんですか?目標達成できなくていいんですか?</summary>
+        <p>もちろん達成できる方が、ご本人にとっては良いことです。ただ、達成できない日を記録できないアプリだと、そもそも続かない。Doemeeは「未達も含めて続ける」ことで、結果的に目標との接触を増やす設計になっています。</p>
+      </details>
+      <details>
+        <summary>知り合いにバレませんか?</summary>
+        <p>完全匿名のグループ参加が基本です。本名・顔写真は不要で、グループ内では「名もなきダメ #XX」として表示されます。連絡先同期もしません。</p>
+      </details>
+      <details>
+        <summary>グループが荒れたりしませんか?</summary>
+        <p>グループは目標別に小さく区切られており、参加人数にも上限があります。AIによるモニタリングと、攻撃的な投稿の自動検知も実装予定です。</p>
+      </details>
+      <details>
+        <summary>無料プランだけで使い続けられますか?</summary>
+        <p>はい。無料プランでも、Doemeeのコア体験(匿名グループ・ダメ記録・仲間のフィード)はすべて使えます。Proプランは「もっと色々試したい人」向けの拡張です。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 最終CTA -->
+  <section class="final-cta" id="cta">
+    <div class="final-cta-inner">
+      <h2>ちゃんとしなくて、<br>いいじゃないか。</h2>
+      <p>
+        Doemeeは、近日プレローンチ予定です。<br>
+        事前登録いただいた方から、招待コードをお送りします。
+      </p>
+      <a href="#" class="btn-final">事前登録する →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Doemee Project. All rights reserved (more or less).</div>
+    <div class="small-note">— ハッカソン提案コンセプト —</div>
+  </footer>
+
+</div>
+</body>
+</html>
