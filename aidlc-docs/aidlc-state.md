@@ -5,7 +5,7 @@
 - **Tagline**: 達成しなくても良い、目標管理SNS
 - **Project Type**: Greenfield
 - **Start Date**: 2026-05-08T00:00:00Z
-- **Current Stage**: INCEPTION - Workflow Planning
+- **Current Stage**: INCEPTION - Application Design
 - **Primary Goal**: AWS Summit Japan 2026 AI-DLC Hackathon submission
 - **Critical Deadlines**:
   - 2026-05-10 (Sun): Inception artifacts to public Git
@@ -32,8 +32,8 @@
 - [N/A] Reverse Engineering (Greenfield project)
 - [x] Requirements Analysis (approved 2026-05-08)
 - [x] User Stories (approved 2026-05-08)
-- [x] Workflow Planning (plan generated, awaiting approval)
-- [ ] Application Design (planned — EXECUTE per execution plan)
+- [x] Workflow Planning (approved 2026-05-08)
+- [ ] Application Design (in progress)
 - [ ] Units Generation (planned — EXECUTE per execution plan)
 
 ### 🟢 CONSTRUCTION PHASE
